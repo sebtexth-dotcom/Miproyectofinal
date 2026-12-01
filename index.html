@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de helicópteros</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+<body class="bg-white">
+
+    <header class="bg-primary text-white text-center py-4">
+        <div class="container">
+            <h1 class="mb-1">HeliVentas Sebastian Rotor ;D</h1>
+            <p class="mb-0">Catálogo de helicópteros disponibles</p>
+        </div>
+    </header>
+
+    <main class="container mt-5 mb-5">
+        <div class="row g-4" id="contenedorHelicopteros"></div>
+    </main>
+
+    <script>
+        const jsonHelicopteros = `[
+            {
+                "titulo": "Robinson R44 Raven II",
+                "descripcion": "Helicóptero ligero de cuatro plazas con motor a pistón.",
+                "url": "https://images.unsplash.com/photo-1716918270588-b3b07575174c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDE1fHx8ZW58MHx8fHx8"
+            },
+            {
+                "titulo": "Bell 505 Jet Ranger X",
+                "descripcion": "Aeronave monomotor de turbina con cabina amplia y aviónica moderna, pensada para traslados corporativos",
+                "url": "https://images.unsplash.com/photo-1716918270828-0b0d3ad44867?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            },
+            {
+                "titulo": "Airbus H125 Ecureuil",
+                "descripcion": "Helicóptero utilitario de alto rendimiento en altura y temperatura, su uso fuerte es para carga externa.",
+                "url": "https://elite-wings.com/wp-content/uploads/2020/05/BLR-EXPH-1982-114-scaled.jpg"
+            },
+            {
+                "titulo": "AgustaWestland AW109 GrandNew",
+                "descripcion": "Helicóptero bimotor de configuración ejecutiva con gran autonomía.",
+                "url": "https://assets.paramountbusinessjets.com/media/Aircrafts/AgustaWestland_AW-109E_Power_exterior2.jpg"
+            }
+        ]`;
+
+        function cargarCatalogoHelicopteros() {
+            const contenedor = document.getElementById("contenedorHelicopteros");
+
+            try {
+                const aeronaves = JSON.parse(jsonHelicopteros);
+
+                const tarjetasHTML = aeronaves.map((item) => {
+                    return `
+                        <div class="col-12 col-md-6">
+                            <div class="card h-100 bg-white border-primary shadow-sm">
+                                <img src="${item.url}" class="card-img-top" alt="${item.titulo}" style="height: 220px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">${item.titulo}</h5>
+                                    <p class="card-text">${item.descripcion}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                contenedor.innerHTML = tarjetasHTML;
+            } catch (error) {
+                console.error("Error al procesar los datos JSON:", error.message);
+            }
+        }
+
+        window.onload = cargarCatalogoHelicopteros;
+    </script>
+
+</body>
+</html>
